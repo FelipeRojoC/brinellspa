@@ -25,6 +25,32 @@ export const company = {
     administracion: "administracion@brinell.cl",
   },
 
+  /**
+   * Las dos líneas de atención que la propia empresa publica en su
+   * presentación comercial (Presentacion_Brinell_2026_v4.pptx): la
+   * maestranza y el área de componentes hidráulicos, cada una con su
+   * correo y su teléfono.
+   *
+   * ⚠ administracion@brinell.cl viene del sitio anterior y no aparece en
+   * esa presentación. Conviene que Brinell confirme si sigue vigente.
+   */
+  contacts: [
+    {
+      area: "Maestranza",
+      note: "Fabricación, mecanizado y estructuras",
+      email: "maestranza@brinell.cl",
+      phone: "+56 9 4570 3762",
+      whatsapp: "56945703762",
+    },
+    {
+      area: "Componentes hidráulicos",
+      note: "Reparación y recuperación de componentes",
+      email: "componentes.hidraulicos@brinell.cl",
+      phone: "+56 9 6157 9699",
+      whatsapp: "56961579699",
+    },
+  ],
+
   mission:
     "Ser para nuestros clientes un verdadero aliado estratégico, dando la confianza necesaria y el respaldo adecuado en cada proyecto realizado.",
   vision:
@@ -89,5 +115,20 @@ export const company = {
     },
   ],
 } as const;
+
+/**
+ * Horario de atención. ⚠ PENDIENTE: lo tiene que confirmar Brinell.
+ *
+ * En cuanto esté, se escribe aquí en formato schema.org —por ejemplo
+ * ["Mo-Fr 08:30-18:00", "Sa 09:00-13:00"]— y aparece solo en los datos
+ * estructurados que lee Google y en la página de contacto. Mientras el
+ * arreglo esté vacío, no se publica nada: es preferible no decir nada a
+ * decir un horario equivocado.
+ */
+export const openingHours: string[] = [];
+
+/** Dominio definitivo. En Vercel se define NEXT_PUBLIC_SITE_URL hasta conectarlo. */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.brinell.cl";
 
 export const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${company.address.lat},${company.address.lng}`;
