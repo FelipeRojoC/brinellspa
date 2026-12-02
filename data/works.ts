@@ -6,9 +6,10 @@
  * trabajos que la empresa ya muestra a sus clientes, no ejemplos
  * inventados. Las fotos se recortaron y comprimieron, nada más.
  *
- * ⚠ Los tres análisis de ingeniería nombran la faena y la minera a la que
- * pertenecen, tal como aparecen en la presentación. Conviene que Brinell
- * confirme que puede publicarlos en abierto antes de pasar a producción.
+ * Los análisis de ingeniería NO nombran la faena ni la minera. La
+ * presentación sí lo hace, pero esa es información de sus clientes y en
+ * una página abierta no corresponde publicarla. El trabajo técnico se
+ * describe igual; sólo se omite de quién era.
  */
 
 export type Work = {
@@ -20,8 +21,6 @@ export type Work = {
   title: string;
   /** Qué se hizo. Vacío cuando el título ya lo dice todo. */
   detail?: string;
-  /** Faena o cliente final, cuando la presentación lo indica. */
-  client?: string;
   /** Número del servicio en `company.services`. */
   service: string;
 };
@@ -34,8 +33,7 @@ export const works: Work[] = [
     h: 674,
     title: "Análisis CFD de datacenter",
     detail:
-      "Simulación del flujo de aire y la disipación térmica dentro de la sala.",
-    client: "Spence · BHP",
+      "Simulación del flujo de aire y la disipación térmica dentro de la sala, para una faena minera.",
     service: "01",
   },
   {
@@ -43,8 +41,7 @@ export const works: Work[] = [
     w: 764,
     h: 674,
     title: "Análisis CFD de válvula de mariposa",
-    detail: "Línea de ácido sulfuroso.",
-    client: "Chuquicamata · Codelco",
+    detail: "Comportamiento del flujo en una línea de ácido sulfuroso.",
     service: "01",
   },
   {
@@ -53,7 +50,6 @@ export const works: Work[] = [
     h: 674,
     title: "Análisis estructural de antigiros",
     detail: "Pala eléctrica 7495 HR, por elementos finitos.",
-    client: "Codelco",
     service: "01",
   },
 

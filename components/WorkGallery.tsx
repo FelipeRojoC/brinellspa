@@ -38,12 +38,6 @@ export default function WorkGallery({ items }: { items: Work[] }) {
               className="h-auto w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
             />
 
-            {work.client && (
-              <span className="absolute left-0 top-0 bg-brinell-yellow px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0a0d12]">
-                {work.client}
-              </span>
-            )}
-
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 transition-colors duration-500 group-hover:ring-brinell-yellow/50"
