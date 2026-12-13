@@ -111,22 +111,16 @@ export default function Footer() {
                   {company.phone}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`mailto:${company.emails.maestranza}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {company.emails.maestranza}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${company.emails.administracion}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {company.emails.administracion}
-                </a>
-              </li>
+              {company.contacts.map((contact) => (
+                <li key={contact.email}>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="break-all transition-colors hover:text-white"
+                  >
+                    {contact.email}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

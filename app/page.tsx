@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
 import Clients from "@/components/Clients";
+import Partners from "@/components/Partners";
 import Contact from "@/components/Contact";
 import PageTransition from "@/components/PageTransition";
 
@@ -27,8 +28,9 @@ export default function Home() {
       <Facts />
       <About moreHref="/nosotros" />
       <Services />
-      <Work footer={{ href: "/trabajos", label: "Ver todos los trabajos" }} />
+      <Work footer={{ href: "/servicios", label: "Ver los seis servicios" }} />
       <Clients />
+      <Partners />
       <Contact />
     </PageTransition>
   );

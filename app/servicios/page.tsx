@@ -35,7 +35,6 @@ export default function ServiciosPage() {
         eyebrow="Qué hacemos"
         title="Servicios de"
         accent="maestranza"
-        lead="Seis líneas de trabajo que cubren el ciclo completo de una pieza industrial: diseñarla, fabricarla, recuperarla cuando se desgasta y montarla de vuelta en el equipo."
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Servicios" }]}
       />
 

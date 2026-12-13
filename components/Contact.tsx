@@ -100,7 +100,28 @@ export default function Contact({
         ) : null}
       </div>
 
-      {/* MAPA */}
+      {/* CONTACTO DIRECTO — lo primero que pidió el cliente ver */}
+      <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-16 lg:px-8 lg:pb-20 lg:pt-20">
+        <h3 className="mb-8 text-sm font-semibold uppercase tracking-[0.18em] text-brinell-yellow">
+          Contacto directo
+        </h3>
+        <ContactInfo />
+      </div>
+
+      {/* FORMULARIO FRASE */}
+      <div className="relative mx-auto max-w-7xl px-6 pb-20 lg:px-8 lg:pb-28">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-5xl"
+        >
+          <ContactForm />
+        </motion.div>
+      </div>
+
+      {/* MAPA — cierra la página: «cómo llegar» */}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -117,11 +138,14 @@ export default function Contact({
             <p className="text-base font-semibold tracking-[-0.02em]">
               {company.address.street}
             </p>
+            <p className="mt-1 text-sm text-white/45">
+              {company.address.reference}
+            </p>
             <a
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/50 transition-colors hover:text-white"
+              className="group mt-5 inline-flex items-center gap-2 bg-brinell-yellow px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#0a0d12] transition-colors hover:bg-white"
             >
               Cómo llegar
               <ArrowUpRight
@@ -133,26 +157,6 @@ export default function Contact({
         </div>
       </motion.div>
 
-      {/* FORMULARIO FRASE */}
-      <div className="relative mx-auto max-w-7xl px-6 pt-20 lg:px-8 lg:pt-28">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-5xl"
-        >
-          <ContactForm />
-        </motion.div>
-      </div>
-
-      {/* INFO */}
-      <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-20 lg:px-8 lg:pb-32 lg:pt-28">
-        <h3 className="mb-8 text-sm font-semibold uppercase tracking-[0.18em] text-brinell-yellow">
-          Contacto directo
-        </h3>
-        <ContactInfo />
-      </div>
     </section>
   );
 }

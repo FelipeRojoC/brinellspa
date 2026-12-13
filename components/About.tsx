@@ -19,7 +19,12 @@ const sheet = [
 export default function About({
   /** La portada remata con un enlace a la página de la empresa. */
   moreHref,
-}: { moreHref?: string } = {}) {
+  /**
+   * La declaración editorial grande. En /nosotros va apagada: ahí la
+   * reseña ya está en la cabecera y repetirla sobra.
+   */
+  statement = true,
+}: { moreHref?: string; statement?: boolean } = {}) {
   const bandRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: bandRef,
@@ -31,6 +36,7 @@ export default function About({
     <section id="nosotros" className="relative bg-white text-[#151a24]">
       {/* Declaración editorial */}
       <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-20 sm:pb-28 lg:px-8 lg:pb-36 lg:pt-28">
+        {statement && (
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,6 +54,7 @@ export default function About({
           , y hoy fabrica, mecaniza y repara para la industria minera del norte
           de Chile.
         </motion.p>
+        )}
 
         {/* Cajetín de plano */}
         <motion.dl
@@ -55,7 +62,9 @@ export default function About({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="mt-16 grid border-l border-t border-[#151a24] font-mono text-sm sm:grid-cols-2 lg:mt-24 lg:grid-cols-3"
+          className={`grid border-l border-t border-[#151a24] font-mono text-sm sm:grid-cols-2 lg:grid-cols-3 ${
+            statement ? "mt-16 lg:mt-24" : ""
+          }`}
         >
           {sheet.map((row, i) => (
             <div
