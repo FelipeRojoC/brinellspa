@@ -60,13 +60,14 @@ export default function NosotrosPage() {
         title="Quiénes"
         accent="somos"
         lead={company.about}
+        image="/images/about/about-main.jpg"
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Nosotros" }]}
       />
 
       <Facts />
       {/* Sin la declaración editorial: es la misma de la portada y acá
           la reseña ya va en la cabecera. */}
-      <About statement={false} />
+      <About statement={false} tone="dark" />
 
       {/* CÓMO TRABAJAMOS */}
       <section className="bg-[#f5f6f8] py-20 text-[#151a24] lg:py-28">

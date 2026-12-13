@@ -39,6 +39,7 @@ export default function ClientesPage() {
         eyebrow="Con quiénes trabajamos"
         title="Nuestros"
         accent="clientes"
+        image="/images/trabajos/estructura-metalica.jpg"
         lead="Minería, energía eólica y metalurgia de la Región de Antofagasta. Las empresas que nos mandan piezas críticas y esperan que vuelvan a medida."
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Clientes" }]}
       />

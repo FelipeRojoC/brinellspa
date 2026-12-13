@@ -11,7 +11,7 @@ import Reveal from "@/components/Reveal";
 import JsonLd, { breadcrumbLd } from "@/components/JsonLd";
 import { company, siteUrl } from "@/data/company";
 import { fullH1, getServicePage, servicePages } from "@/data/services-pages";
-import { worksOf } from "@/data/works";
+import { coverOf, worksOf } from "@/data/works";
 
 /** Las seis páginas se generan al compilar: salen estáticas y cargan al instante. */
 export function generateStaticParams() {
@@ -48,6 +48,9 @@ export default async function ServicioPage(
   /* Todas las fotos de la línea van a la galería: el cliente pidió que
      cada servicio sea título, reseña y trabajos, sin más secciones. */
   const trabajos = worksOf(data.service.number);
+  /* La cabecera lleva detrás una foto de la propia línea. Donde todavía
+     no hay fotos, se queda con la plancha estriada. */
+  const portada = coverOf(data.service.number);
 
   const index = servicePages.findIndex((p) => p.slug === data.slug);
   const prev = servicePages[index - 1];
@@ -94,6 +97,7 @@ export default async function ServicioPage(
         title={data.h1}
         accent={data.h1Accent}
         lead={data.intro}
+        image={portada ? `/images/trabajos/${portada}` : undefined}
         crumbs={[
           { label: "Inicio", href: "/" },
           { label: "Servicios", href: "/servicios" },
@@ -152,41 +156,41 @@ export default async function ServicioPage(
       {/* SERVICIO ANTERIOR / SIGUIENTE */}
       <nav
         aria-label="Otros servicios"
-        className="border-b border-[#e2e6ec] bg-white"
+        className="border-y border-white/[0.07] bg-[#070a10] text-white"
       >
-        <div className="mx-auto grid max-w-7xl gap-px bg-[#e2e6ec] sm:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-px bg-white/[0.07] sm:grid-cols-2">
           {prev ? (
             <Link
               href={`/servicios/${prev.slug}`}
-              className="group flex items-center gap-4 bg-white px-6 py-8 transition-colors hover:bg-[#f5f6f8] lg:px-8"
+              className="group flex items-center gap-4 bg-[#070a10] px-6 py-8 transition-colors hover:bg-[#111826] lg:px-8"
             >
               <ArrowLeft
                 size={18}
                 className="shrink-0 text-brinell-blue transition-transform duration-300 group-hover:-translate-x-1"
               />
               <span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9aa3b2]">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
                   Servicio {prev.number}
                 </span>
-                <span className="mt-1.5 block text-base font-semibold tracking-[-0.02em] text-[#151a24]">
+                <span className="mt-1.5 block text-base font-semibold tracking-[-0.02em] text-white">
                   {label(prev.number)}
                 </span>
               </span>
             </Link>
           ) : (
-            <span className="hidden bg-white sm:block" />
+            <span className="hidden bg-[#070a10] sm:block" />
           )}
 
           {next && (
             <Link
               href={`/servicios/${next.slug}`}
-              className="group flex items-center justify-end gap-4 bg-white px-6 py-8 text-right transition-colors hover:bg-[#f5f6f8] lg:px-8"
+              className="group flex items-center justify-end gap-4 bg-[#070a10] px-6 py-8 text-right transition-colors hover:bg-[#111826] lg:px-8"
             >
               <span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9aa3b2]">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
                   Servicio {next.number}
                 </span>
-                <span className="mt-1.5 block text-base font-semibold tracking-[-0.02em] text-[#151a24]">
+                <span className="mt-1.5 block text-base font-semibold tracking-[-0.02em] text-white">
                   {label(next.number)}
                 </span>
               </span>
@@ -200,10 +204,10 @@ export default async function ServicioPage(
       </nav>
 
       {/* RESTO DE LOS SERVICIOS */}
-      <section className="bg-[#f5f6f8] py-20 lg:py-24">
+      <section className="bg-[#070a10] py-20 text-white lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="mb-12">
-            <h2 className="heading-hard text-3xl text-[#151a24] sm:text-4xl">
+            <h2 className="heading-hard text-3xl text-brinell-yellow sm:text-4xl">
               Los otros <em className="text-brinell-blue">servicios</em>
             </h2>
           </Reveal>

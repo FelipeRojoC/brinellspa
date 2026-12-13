@@ -31,6 +31,7 @@ export default function ContactoPage() {
         eyebrow="Cotizaciones"
         title="Hablemos de tu"
         accent="próximo proyecto"
+        image="/images/trabajos/taller-torno.jpg"
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Contacto" }]}
       />
 

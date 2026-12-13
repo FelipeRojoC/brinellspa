@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -98,8 +99,9 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.5 }}
           className="mt-8 flex flex-col gap-4 sm:flex-row"
         >
-          <a
-            href="#contacto"
+          <Link
+            href="/contacto"
+            transitionTypes={["nav-forward"]}
             className="group inline-flex items-center justify-center gap-3 bg-brinell-yellow px-8 py-4 text-sm font-bold uppercase tracking-[0.05em] text-[#0a0d12] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_45px_rgba(240, 204, 66,0.3)]"
           >
             Solicitar cotización
@@ -107,10 +109,11 @@ export default function Hero() {
               size={18}
               className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
-          </a>
+          </Link>
 
-          <a
-            href="#servicios"
+          <Link
+            href="/servicios"
+            transitionTypes={["nav-forward"]}
             className="group inline-flex items-center justify-center gap-3 border border-white/25 px-8 py-4 text-sm font-bold uppercase tracking-[0.05em] text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/5"
           >
             Ver servicios
@@ -118,7 +121,7 @@ export default function Hero() {
               size={18}
               className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
-          </a>
+          </Link>
         </motion.div>
 
       </div>

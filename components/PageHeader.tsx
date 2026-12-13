@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -17,6 +18,8 @@ export default function PageHeader({
   accent,
   lead,
   crumbs = [],
+  image,
+  imageAlt,
   children,
 }: {
   /** Línea pequeña sobre el título. */
@@ -28,14 +31,45 @@ export default function PageHeader({
   /** Un párrafo, o varios si la reseña es larga. */
   lead?: string | readonly string[];
   crumbs?: Crumb[];
+  /**
+   * Fotografía de fondo. El cliente pidió que las páginas interiores
+   * tuvieran algo detrás, como la portada, y no sólo la plancha estriada.
+   * Sin foto, la cabecera queda como estaba.
+   */
+  image?: string;
+  /** Texto alternativo de esa fotografía. */
+  imageAlt?: string;
   children?: ReactNode;
 }) {
   return (
     <header className="relative overflow-hidden bg-[#070a10] text-white">
+      {/* Fotografía del taller detrás, muy apagada: da profundidad sin
+          competir con el titular. */}
+      {image && (
+        <>
+          <Image
+            src={image}
+            alt={imageAlt ?? ""}
+            aria-hidden={imageAlt ? undefined : true}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div aria-hidden className="absolute inset-0 bg-[#070a10]/[0.66]" />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-r from-[#070a10] via-[#070a10]/80 to-[#070a10]/25"
+          />
+        </>
+      )}
+
       {/* Plancha a sangre, apagándose antes del borde inferior */}
       <div
         aria-hidden
-        className="plate-fade pointer-events-none absolute inset-0 opacity-45"
+        className={`plate-fade pointer-events-none absolute inset-0 ${
+          image ? "opacity-25" : "opacity-45"
+        }`}
       />
       <div
         aria-hidden
