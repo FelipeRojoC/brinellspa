@@ -19,7 +19,23 @@ const sheet = [
 export default function About({
   /** La portada remata con un enlace a la página de la empresa. */
   moreHref,
-}: { moreHref?: string } = {}) {
+  /**
+   * La declaración editorial grande. En /nosotros va apagada: ahí la
+   * reseña ya está en la cabecera y repetirla sobra.
+   */
+  statement = true,
+  /**
+   * En /nosotros el cajetín queda solo sobre blanco y al cliente no le
+   * gustó ("no me gusta el fondo blanco, quizás con negro"). En la
+   * portada, donde va con la declaración grande, el claro se queda.
+   */
+  tone = "light",
+}: {
+  moreHref?: string;
+  statement?: boolean;
+  tone?: "dark" | "light";
+} = {}) {
+  const dark = tone === "dark";
   const bandRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: bandRef,
@@ -28,9 +44,13 @@ export default function About({
   const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
   return (
-    <section id="nosotros" className="relative bg-white text-[#151a24]">
+    <section
+      id="nosotros"
+      className={`relative ${dark ? "bg-[#070a10] text-white" : "bg-white text-[#151a24]"}`}
+    >
       {/* Declaración editorial */}
       <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-20 sm:pb-28 lg:px-8 lg:pb-36 lg:pt-28">
+        {statement && (
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,6 +68,7 @@ export default function About({
           , y hoy fabrica, mecaniza y repara para la industria minera del norte
           de Chile.
         </motion.p>
+        )}
 
         {/* Cajetín de plano */}
         <motion.dl
@@ -55,14 +76,26 @@ export default function About({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          className="mt-16 grid border-l border-t border-[#151a24] font-mono text-sm sm:grid-cols-2 lg:mt-24 lg:grid-cols-3"
+          className={`grid border-l border-t font-mono text-sm sm:grid-cols-2 lg:grid-cols-3 ${
+            dark ? "border-white/15" : "border-[#151a24]"
+          } ${statement ? "mt-16 lg:mt-24" : ""}`}
         >
           {sheet.map((row, i) => (
             <div
               key={row.k}
-              className="group relative border-b border-r border-[#151a24] p-5 transition-colors duration-300 hover:bg-[#151a24] hover:text-white"
+              className={`group relative border-b border-r p-5 transition-colors duration-300 ${
+                dark
+                  ? "border-white/15 hover:bg-white hover:text-[#151a24]"
+                  : "border-[#151a24] hover:bg-[#151a24] hover:text-white"
+              }`}
             >
-              <dt className="flex items-center justify-between text-[10px] uppercase tracking-[0.25em] text-[#687386] group-hover:text-brinell-yellow">
+              <dt
+                className={`flex items-center justify-between text-[10px] uppercase tracking-[0.25em] ${
+                  dark
+                    ? "text-white/40 group-hover:text-brinell-blue"
+                    : "text-[#687386] group-hover:text-brinell-yellow"
+                }`}
+              >
                 {row.k}
                 <span>{String(i + 1).padStart(2, "0")}</span>
               </dt>
@@ -82,7 +115,11 @@ export default function About({
             <Link
               href={moreHref}
               transitionTypes={["nav-forward"]}
-              className="group inline-flex items-center gap-3 border border-[#151a24] px-7 py-4 text-sm font-semibold uppercase tracking-[0.05em] transition-all duration-300 hover:-translate-y-1 hover:bg-[#151a24] hover:text-white"
+              className={`group inline-flex items-center gap-3 border px-7 py-4 text-sm font-semibold uppercase tracking-[0.05em] transition-all duration-300 hover:-translate-y-1 ${
+                dark
+                  ? "border-white/30 hover:bg-white hover:text-[#151a24]"
+                  : "border-[#151a24] hover:bg-[#151a24] hover:text-white"
+              }`}
             >
               Conocer la empresa
               <ArrowUpRight

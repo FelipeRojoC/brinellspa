@@ -35,21 +35,21 @@ export default function ServiciosPage() {
         eyebrow="Qué hacemos"
         title="Servicios de"
         accent="maestranza"
-        lead="Seis líneas de trabajo que cubren el ciclo completo de una pieza industrial: diseñarla, fabricarla, recuperarla cuando se desgasta y montarla de vuelta en el equipo."
+        image="/images/trabajos/taller-torno.jpg"
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Servicios" }]}
       />
 
-      <section className="bg-[#f5f6f8] py-20 lg:py-24">
+      <section className="bg-[#070a10] py-20 text-white lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <ServicesGrid />
 
-          <div className="mt-16 grid gap-10 border-t border-[#dfe3e9] pt-12 lg:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pt-14">
+          <div className="mt-16 grid gap-10 border-t border-white/[0.08] pt-12 lg:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pt-14">
             <Reveal>
-              <h2 className="heading-hard text-[clamp(1.75rem,5vw,2.5rem)] text-[#151a24]">
+              <h2 className="heading-hard text-[clamp(1.75rem,5vw,2.5rem)] text-brinell-yellow">
                 Un solo taller para{" "}
                 <em className="text-brinell-blue">todo el trabajo</em>
               </h2>
-              <div className="mt-6 space-y-5 text-[15px] leading-7 text-[#687386] sm:text-base">
+              <div className="mt-6 space-y-5 text-[15px] leading-7 text-white/55 sm:text-base">
                 <p>
                   Un componente que falla rara vez necesita una sola cosa. Un
                   cilindro hidráulico que llega con el vástago rayado puede

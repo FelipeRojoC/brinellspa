@@ -14,11 +14,16 @@ export type Route = {
   priority: number;
 };
 
+/**
+ * El orden del menú lo fijó el cliente el 13-12-2026: inicio, nosotros,
+ * servicios, clientes y contacto. «Trabajos» dejó de ser pestaña propia;
+ * las fotos viven dentro de cada servicio.
+ */
 export const mainRoutes: Route[] = [
   { href: "/", label: "Inicio", priority: 1 },
-  { href: "/servicios", label: "Servicios", priority: 0.9 },
-  { href: "/trabajos", label: "Trabajos", priority: 0.7 },
   { href: "/nosotros", label: "Nosotros", priority: 0.7 },
+  { href: "/servicios", label: "Servicios", priority: 0.9 },
+  { href: "/clientes", label: "Clientes", priority: 0.6 },
   { href: "/contacto", label: "Contacto", priority: 0.8 },
 ];
 

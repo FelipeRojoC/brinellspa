@@ -7,34 +7,63 @@ export const company = {
   tagline: "Maestranza metalmecánica",
   founded: 2020,
 
+  /**
+   * El taller. Las coordenadas son las que mandó el cliente el 13-12-2026
+   * (23°31'44.3"S 70°23'20.7"W), no una aproximación del sector.
+   */
   address: {
     street: "MZ 61, Sitio N° 2, Sector La Chimba",
+    reference: "Frente a Revisión Técnica PRT",
     city: "Antofagasta",
     country: "Chile",
-    /** Coordenadas aproximadas del sector industrial La Chimba. Ajustar si es necesario. */
-    lat: -23.5562,
-    lng: -70.3878,
+    lat: -23.528978,
+    lng: -70.389084,
   },
 
+  /**
+   * Oficina administrativa, distinta del taller. Es la que aparece en el
+   * sitio anterior como dirección de facturación.
+   */
+  billingAddress: {
+    street: "14 de Febrero 2534, Oficina 303",
+    building: "Edificio O'Brien",
+    city: "Antofagasta",
+    country: "Chile",
+  },
+
+  /**
+   * Número general: el que ya publica brinell.cl y el que usan el botón
+   * flotante de WhatsApp y los datos estructurados. Se deja en maestranza
+   * a propósito; el de gestión comercial aparece primero en la página de
+   * contacto, pero cambiar el botón flotante hay que confirmarlo.
+   */
   phone: "+56 9 4570 3762",
   /** Solo dígitos, formato internacional, para wa.me. Confirmado por el cliente. */
   whatsapp: "56945703762",
 
+  /**
+   * Los tres correos vigentes. administracion@brinell.cl venía del sitio
+   * anterior y el cliente lo dio de baja el 13-12-2026.
+   */
   emails: {
+    comercial: "gestioncomercial@brinell.cl",
     maestranza: "maestranza@brinell.cl",
-    administracion: "administracion@brinell.cl",
+    hidraulicos: "componentes.hidraulicos@brinell.cl",
   },
 
   /**
-   * Las dos líneas de atención que la propia empresa publica en su
-   * presentación comercial (Presentacion_Brinell_2026_v4.pptx): la
-   * maestranza y el área de componentes hidráulicos, cada una con su
-   * correo y su teléfono.
-   *
-   * ⚠ administracion@brinell.cl viene del sitio anterior y no aparece en
-   * esa presentación. Conviene que Brinell confirme si sigue vigente.
+   * Las tres líneas de atención, en el orden que pidió el cliente
+   * (13-12-2026): primero gestión comercial, que es la puerta de entrada
+   * de las cotizaciones, y después las dos áreas técnicas.
    */
   contacts: [
+    {
+      area: "Gestión comercial",
+      note: "Cotizaciones y seguimiento de órdenes",
+      email: "gestioncomercial@brinell.cl",
+      phone: "+56 9 5491 1595",
+      whatsapp: "56954911595",
+    },
     {
       area: "Maestranza",
       note: "Fabricación, mecanizado y estructuras",
@@ -49,6 +78,43 @@ export const company = {
       phone: "+56 9 6157 9699",
       whatsapp: "56961579699",
     },
+  ],
+
+  /**
+   * Alianza comercial. Mecading publica el logo de Brinell en su propia
+   * sección de alianzas; esto es la contraparte, pedida por el cliente.
+   */
+  partners: [
+    {
+      name: "Mecading SpA",
+      note: "Ingeniería y mantenimiento industrial",
+      logo: "/images/partners/mecading.png",
+      url: "https://www.mecading.cl",
+    },
+  ],
+
+  /**
+   * Registro de proveedores de la minería. El cliente confirmó la
+   * categoría A el 13-12-2026.
+   */
+  credentials: [
+    {
+      name: "SICEP",
+      detail: "Categoría A",
+      note: "Registro de proveedores de la industria minera",
+      logo: "/images/partners/sicep.png",
+      url: "https://www.sicep.cl",
+    },
+  ],
+
+  /**
+   * Reseña de «Quiénes somos». Texto entregado por el cliente el
+   * 13-12-2026; es suyo, no reescribir sin pedirlo.
+   */
+  about: [
+    "Somos una empresa con inicio de operaciones en el año 2020. Contamos con profesionales y técnicos con más de 20 años de experiencia en el rubro.",
+    "Nos enfocamos en brindar soluciones y apoyo técnico a nuestros clientes en los momentos en que más lo necesitan, respondiendo con agilidad tanto a proyectos planificados como a urgencias inesperadas.",
+    "Nuestra amplia trayectoria nos permite abordar y concretar con éxito cada desafío operativo.",
   ],
 
   mission:
@@ -108,7 +174,7 @@ export const company = {
     },
     {
       number: "06",
-      title: "Ensamble y extracción por interferencia mediante equipos hidráulicos",
+      title: "Extracción y ensamble por interferencia mediante equipos hidráulicos",
       short: "Ensamble por interferencia",
       description:
         "Montaje y desmontaje de componentes con ajuste por interferencia mediante equipos hidráulicos de alta presión.",

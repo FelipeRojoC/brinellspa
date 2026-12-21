@@ -24,6 +24,17 @@ export type ServicePage = {
   number: string;
   /** Título de la página. Puede diferir del nombre oficial del servicio. */
   h1: string;
+  /**
+   * Tramo final del `h1`, que se pinta en celeste. El par amarillo +
+   * celeste de la portada, que el cliente pidió repetir en todas las
+   * páginas.
+   */
+  h1Accent?: string;
+  /**
+   * Etiqueta sobre el título para una línea que todavía se está montando
+   * ("En proceso de implementación").
+   */
+  estado?: string;
   /** Lo que se lee en la pestaña del navegador y en el resultado de Google. */
   metaTitle: string;
   /** El párrafo que Google muestra bajo el título. Entre 120 y 160 caracteres. */
@@ -32,11 +43,15 @@ export type ServicePage = {
   keywords: string[];
   /** Un párrafo que explique el servicio en términos del problema que resuelve. */
   intro: string;
-  /** Qué incluye el trabajo, paso a paso. */
+  /**
+   * ⚠ Estos tres campos ya no se pintan en la página: el cliente pidió
+   * (13-12-2026) que cada servicio sea título + reseña + fotos, y que
+   * cotizar se haga sólo desde /contacto. Se conservan porque `incluye`
+   * sigue alimentando los datos estructurados y porque volver a
+   * mostrarlos es cuestión de una sección.
+   */
   incluye: string[];
-  /** Dónde se aplica. Ayuda al visitante a reconocer su propio caso. */
   aplicaciones: string[];
-  /** Qué datos conviene mandar para que la cotización salga rápido. */
   paraCotizar: string[];
 };
 
@@ -44,7 +59,8 @@ export const servicePages: ServicePage[] = [
   {
     slug: "ingenieria-y-diseno-de-herramientas",
     number: "01",
-    h1: "Ingeniería y diseño de herramientas especiales",
+    h1: "Ingeniería y diseño",
+    h1Accent: "de herramientas especiales",
     metaTitle: "Ingeniería, análisis FEA y CFD en Antofagasta",
     metaDescription:
       "Diseño mecánico, análisis por elementos finitos (FEA) y análisis de fluidos (CFD) en Antofagasta, además del diseño y la fabricación de herramientas especiales a medida.",
@@ -82,7 +98,8 @@ export const servicePages: ServicePage[] = [
   {
     slug: "mecanizado-cnc",
     number: "02",
-    h1: "Mecanizado de precisión en máquinas convencionales y CNC",
+    h1: "Fabricación mecánica",
+    h1Accent: "en máquinas convencionales y CNC",
     metaTitle: "Mecanizado CNC y torno en Antofagasta",
     metaDescription:
       "Fabricación mecánica de piezas en torno, fresa y control numérico en Antofagasta. Mecanizado de precisión y repuestos para minería e industria.",
@@ -118,7 +135,8 @@ export const servicePages: ServicePage[] = [
   {
     slug: "componentes-hidraulicos",
     number: "03",
-    h1: "Recuperación integral de componentes hidráulicos",
+    h1: "Recuperación integral",
+    h1Accent: "de componentes hidráulicos",
     metaTitle: "Reparación de cilindros hidráulicos en Antofagasta",
     metaDescription:
       "Reparación, rectificado y recuperación integral de cilindros y componentes hidráulicos en Antofagasta: desarme, diagnóstico, mecanizado y prueba.",
@@ -155,7 +173,9 @@ export const servicePages: ServicePage[] = [
   {
     slug: "balanceo-dinamico",
     number: "04",
-    h1: "Balanceo dinámico de rotores y componentes rotativos",
+    h1: "Balanceo dinámico",
+    h1Accent: "de rotores y componentes rotativos",
+    estado: "En proceso de implementación",
     metaTitle: "Balanceo dinámico en Antofagasta",
     metaDescription:
       "Balanceo dinámico de rotores, impulsores, poleas y ejes en Antofagasta. Corregimos el desbalance que genera vibración y acorta la vida del rodamiento.",
@@ -188,7 +208,8 @@ export const servicePages: ServicePage[] = [
   {
     slug: "estructuras-metalicas",
     number: "05",
-    h1: "Fabricación, reparación y rediseño de estructuras metálicas",
+    h1: "Fabricación, reparación y rediseño",
+    h1Accent: "de estructuras metálicas",
     metaTitle: "Estructuras metálicas en Antofagasta",
     metaDescription:
       "Fabricación, reparación y rediseño de estructuras metálicas en Antofagasta: plataformas, soportes, jaulas y portales de izaje para minería e industria.",
@@ -222,8 +243,9 @@ export const servicePages: ServicePage[] = [
   {
     slug: "ensamble-por-interferencia",
     number: "06",
-    h1: "Ensamble y extracción por interferencia con equipos hidráulicos",
-    metaTitle: "Ensamble y extracción por interferencia en Antofagasta",
+    h1: "Extracción y ensamble por interferencia,",
+    h1Accent: "mediante equipos hidráulicos",
+    metaTitle: "Extracción y ensamble por interferencia en Antofagasta",
     metaDescription:
       "Montaje y desmontaje de componentes con ajuste por interferencia mediante equipos hidráulicos de alta presión, en Antofagasta.",
     keywords: [
@@ -263,6 +285,11 @@ export function getServicePage(slug: string) {
   if (!service) return null;
 
   return { ...page, service };
+}
+
+/** El título completo, en una línea: para `<title>`, OG y JSON-LD. */
+export function fullH1(page: Pick<ServicePage, "h1" | "h1Accent">) {
+  return page.h1Accent ? `${page.h1} ${page.h1Accent}` : page.h1;
 }
 
 /** El slug de un servicio, para enlazar desde la portada y el pie. */

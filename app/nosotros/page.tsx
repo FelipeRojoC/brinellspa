@@ -59,12 +59,15 @@ export default function NosotrosPage() {
         eyebrow={`Maestranza metalmecánica · Antofagasta · desde ${company.founded}`}
         title="Quiénes"
         accent="somos"
-        lead="Una maestranza chica en tamaño y larga en oficio: el equipo venía trabajando el metal mucho antes de que existiera la empresa."
+        lead={company.about}
+        image="/images/about/about-main.jpg"
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Nosotros" }]}
       />
 
       <Facts />
-      <About />
+      {/* Sin la declaración editorial: es la misma de la portada y acá
+          la reseña ya va en la cabecera. */}
+      <About statement={false} tone="dark" />
 
       {/* CÓMO TRABAJAMOS */}
       <section className="bg-[#f5f6f8] py-20 text-[#151a24] lg:py-28">

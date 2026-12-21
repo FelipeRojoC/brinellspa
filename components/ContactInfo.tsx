@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 import { company, googleMapsUrl } from "@/data/company";
 
 const TZ = "America/Santiago";
@@ -111,44 +111,64 @@ export default function ContactInfo() {
         </div>
       </SpotlightCard>
 
-      {/* Las dos líneas de atención, cada una con su teléfono y su correo */}
-      {company.contacts.map((contact) => (
-        <SpotlightCard key={contact.email}>
-          <Label>
-            <Phone size={12} /> {contact.area}
-          </Label>
-          <p className="text-sm text-white/40">{contact.note}</p>
+      {/* Las tres líneas de atención, en el orden que fijó el cliente:
+          gestión comercial primero, después las dos áreas técnicas. */}
+      <div className="grid gap-3 sm:col-span-2 lg:grid-cols-3">
+        {company.contacts.map((contact) => (
+          <SpotlightCard key={contact.email}>
+            <Label>
+              <Phone size={12} /> {contact.area}
+            </Label>
+            <p className="text-sm text-white/40">{contact.note}</p>
 
-          <a
-            href={`tel:${contact.phone.replace(/\s/g, "")}`}
-            className="mt-4 block text-xl font-bold tracking-[-0.03em] transition-colors hover:text-brinell-yellow sm:text-2xl"
-          >
-            {contact.phone}
-          </a>
+            <a
+              href={`tel:${contact.phone.replace(/\s/g, "")}`}
+              className="mt-4 block text-xl font-bold tracking-[-0.03em] transition-colors hover:text-brinell-yellow sm:text-2xl"
+            >
+              {contact.phone}
+            </a>
 
-          <a
-            href={`mailto:${contact.email}`}
-            className="mt-2 flex items-center gap-2 break-all text-sm font-medium text-white/60 transition-colors hover:text-brinell-yellow"
-          >
-            <Mail size={13} className="shrink-0" />
-            {contact.email}
-          </a>
-        </SpotlightCard>
-      ))}
+            <a
+              href={`mailto:${contact.email}`}
+              className="mt-2 flex items-center gap-2 break-all text-sm font-medium text-white/60 transition-colors hover:text-brinell-yellow"
+            >
+              <Mail size={13} className="shrink-0" />
+              {contact.email}
+            </a>
+          </SpotlightCard>
+        ))}
+      </div>
 
-      {/* Dirección */}
-      <SpotlightCard href={googleMapsUrl} className="sm:col-span-2">
+      {/* Taller: la tarjeta abre Google Maps en el punto exacto */}
+      <SpotlightCard href={googleMapsUrl}>
         <Label>
-          <MapPin size={12} /> Dirección
+          <MapPin size={12} /> Taller
         </Label>
         <p className="text-lg font-semibold transition-colors group-hover:text-brinell-yellow sm:text-xl">
           {company.address.street}
         </p>
         <p className="mt-1 text-sm text-white/45">
-          {company.address.city}, {company.address.country} · Coordenadas{" "}
-          {company.address.lat.toFixed(4)}, {company.address.lng.toFixed(4)}
+          {company.address.city}, {company.address.country} ·{" "}
+          {company.address.reference}
+        </p>
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">
+          Ver en Google Maps
         </p>
         <Arrow />
+      </SpotlightCard>
+
+      {/* Oficina administrativa / facturación */}
+      <SpotlightCard>
+        <Label>
+          <Building2 size={12} /> Facturación
+        </Label>
+        <p className="text-lg font-semibold sm:text-xl">
+          {company.billingAddress.street}
+        </p>
+        <p className="mt-1 text-sm text-white/45">
+          {company.billingAddress.building} · {company.billingAddress.city},{" "}
+          {company.billingAddress.country}
+        </p>
       </SpotlightCard>
     </motion.div>
   );

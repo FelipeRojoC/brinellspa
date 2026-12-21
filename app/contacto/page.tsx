@@ -31,7 +31,7 @@ export default function ContactoPage() {
         eyebrow="Cotizaciones"
         title="Hablemos de tu"
         accent="próximo proyecto"
-        lead="Cuéntanos qué hay que fabricar, mecanizar o recuperar. Si tienes el plano, mándalo; si tienes sólo una foto de la pieza, con eso partimos igual."
+        image="/images/trabajos/taller-torno.jpg"
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Contacto" }]}
       />
 
