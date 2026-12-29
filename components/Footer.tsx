@@ -80,13 +80,22 @@ export default function Footer() {
             <ul className="space-y-3">
               {serviceRoutes.map((s) => (
                 <li key={s.href}>
-                  <Link
-                    href={s.href}
-                    transitionTypes={["nav-forward"]}
-                    className="text-sm text-white/60 transition-colors hover:text-white"
-                  >
-                    {s.label}
-                  </Link>
+                  {s.estado ? (
+                    <span className="flex flex-wrap items-center gap-2 text-sm text-white/35">
+                      {s.label}
+                      <span className="border border-brinell-yellow/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-brinell-yellow/70">
+                        En proceso
+                      </span>
+                    </span>
+                  ) : (
+                    <Link
+                      href={s.href}
+                      transitionTypes={["nav-forward"]}
+                      className="text-sm text-white/60 transition-colors hover:text-white"
+                    >
+                      {s.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

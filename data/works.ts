@@ -104,6 +104,55 @@ export const works: Work[] = [
     service: "02",
   },
 
+  /* Fotos que mandó el cliente el 29-12-2026, ya repartidas por él mismo
+     entre fabricación mecánica, estructuras y componentes hidráulicos. */
+  {
+    image: "conjunto-tornillo-sin-fin.jpg",
+    w: 1600,
+    h: 900,
+    title: "Conjunto tornillo sin fin",
+    detail: "Eje, camisas, bujes de bronce y pernería, mecanizados como conjunto.",
+    service: "02",
+  },
+  {
+    image: "pasadores-tornillo-sin-fin.jpg",
+    w: 900,
+    h: 1600,
+    title: "Pasadores de tornillo sin fin",
+    detail: "Pasadores con buje de bronce y punto de lubricación.",
+    service: "02",
+  },
+  {
+    image: "manifold.jpg",
+    w: 1200,
+    h: 1600,
+    title: "Manifold",
+    service: "02",
+  },
+  {
+    image: "llave-especial.jpg",
+    w: 1200,
+    h: 1600,
+    title: "Llave especial",
+    detail: "Herramienta a medida para apriete en terreno.",
+    service: "02",
+  },
+  {
+    image: "kit-de-amarre.jpg",
+    w: 900,
+    h: 1600,
+    title: "Kit de amarre",
+    detail: "Acero AISI/SAE 4340, 2\" UNF × 1420 mm.",
+    service: "02",
+  },
+  {
+    image: "sello-laberinto.jpg",
+    w: 900,
+    h: 1598,
+    title: "Sello laberinto",
+    service: "02",
+  },
+
   // 03 · Componentes hidráulicos
   {
     image: "unidad-de-rotacion.jpg",
@@ -156,6 +205,33 @@ export const works: Work[] = [
     service: "03",
   },
 
+  /* Fotos que mandó el cliente el 29-12-2026, ya repartidas por él mismo
+     entre fabricación mecánica, estructuras y componentes hidráulicos. */
+  {
+    image: "valvulas.jpg",
+    w: 1600,
+    h: 1200,
+    title: "Válvulas",
+    detail: "Válvulas de cartucho recuperadas y selladas.",
+    service: "03",
+  },
+  {
+    image: "conjunto-llave-caiman.jpg",
+    w: 1200,
+    h: 1600,
+    title: "Conjunto llave caimán",
+    detail: "Llave caimán con su circuito hidráulico y cilindro de accionamiento.",
+    service: "03",
+  },
+  {
+    image: "cabezal-perforadora-2.jpg",
+    w: 1600,
+    h: 1200,
+    title: "Cabezal de perforadora",
+    detail: "Alojamiento mecanizado para el montaje del conjunto rotatorio.",
+    service: "03",
+  },
+
   // 05 · Estructuras
   {
     image: "plataforma-industrial.jpg",
@@ -202,6 +278,40 @@ export const works: Work[] = [
     h: 1364,
     title: "Canastillo",
     detail: "Canastillo de izaje fabricado a medida.",
+    service: "05",
+  },
+
+  /* Fotos que mandó el cliente el 29-12-2026, ya repartidas por él mismo
+     entre fabricación mecánica, estructuras y componentes hidráulicos. */
+  {
+    image: "soporte-mastil.jpg",
+    w: 1600,
+    h: 900,
+    title: "Soportes de mástil",
+    detail: "Soportes con oreja de izaje, listos para despacho.",
+    service: "05",
+  },
+  {
+    image: "soporte-balde.jpg",
+    w: 1600,
+    h: 1200,
+    title: "Soportes para balde",
+    detail: "Soportes de balde para pala CAT 7495, 80 toneladas de capacidad.",
+    service: "05",
+  },
+  {
+    image: "viga-h-1.jpg",
+    w: 1600,
+    h: 900,
+    title: "Viga H",
+    detail: "Viga de izaje con su circuito hidráulico montado.",
+    service: "05",
+  },
+  {
+    image: "viga-h-2.jpg",
+    w: 1600,
+    h: 1200,
+    title: "Viga H con cilindros",
     service: "05",
   },
 ];

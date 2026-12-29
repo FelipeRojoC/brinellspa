@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/data/company";
-import { slugOf } from "@/data/services-pages";
+import { estadoOf, slugOf } from "@/data/services-pages";
 import Reveal, { RevealItem } from "./Reveal";
 
 const services = company.services;
@@ -53,14 +53,24 @@ export default function Services() {
           <Reveal stagger={0.07} amount={0.1} className="border-t border-[#dfe3e9]">
             {services.map((service, index) => {
               const isActive = active === index;
+              /* En proceso: se puede mirar y previsualizar, pero no entrar. */
+              const estado = estadoOf(service.number);
+              const Row = estado ? "div" : Link;
+              const rowProps = estado
+                ? {}
+                : {
+                    href: `/servicios/${slugOf(service.number)}`,
+                    transitionTypes: ["nav-forward"],
+                  };
               return (
                 <RevealItem key={service.number}>
-                <Link
-                  href={`/servicios/${slugOf(service.number)}`}
-                  transitionTypes={["nav-forward"]}
+                <Row
+                  {...(rowProps as { href: string; transitionTypes: string[] })}
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
                   className={`group relative flex w-full items-center gap-5 border-b border-[#dfe3e9] py-6 text-left transition-all duration-300 ${
+                    estado ? "cursor-default" : ""
+                  } ${
                     isActive
                       ? "bg-white px-5 shadow-[0_12px_35px_rgba(20,30,45,0.06)]"
                       : "px-2 hover:bg-white/60"
@@ -82,22 +92,28 @@ export default function Services() {
                     {service.title}
                   </h3>
 
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isActive
-                        ? "border-brinell-blue bg-brinell-blue text-white"
-                        : "border-[#dfe3e9] text-[#9aa3b2]"
-                    }`}
-                  >
-                    <ArrowUpRight size={16} />
-                  </span>
+                  {estado ? (
+                    <span className="shrink-0 whitespace-nowrap border border-[#c9a227]/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8a6d0b]">
+                      En proceso
+                    </span>
+                  ) : (
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                        isActive
+                          ? "border-brinell-blue bg-brinell-blue text-white"
+                          : "border-[#dfe3e9] text-[#9aa3b2]"
+                      }`}
+                    >
+                      <ArrowUpRight size={16} />
+                    </span>
+                  )}
 
                   <span
                     className={`absolute left-0 top-0 h-full w-[3px] bg-brinell-blue transition-transform duration-300 ${
                       isActive ? "scale-y-100" : "scale-y-0"
                     }`}
                   />
-                </Link>
+                </Row>
                 </RevealItem>
               );
             })}
@@ -153,17 +169,24 @@ export default function Services() {
               </AnimatePresence>
 
               <div className="flex items-end justify-between gap-6 border-t border-white/10 pt-6">
-                <Link
-                  href={`/servicios/${slugOf(current.number)}`}
-                  transitionTypes={["nav-forward"]}
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-brinell-yellow"
-                >
-                  Ver este servicio
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </Link>
+                {estadoOf(current.number) ? (
+                  <span className="inline-flex items-center gap-2 border border-brinell-yellow/35 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brinell-yellow">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brinell-yellow" />
+                    {estadoOf(current.number)}
+                  </span>
+                ) : (
+                  <Link
+                    href={`/servicios/${slugOf(current.number)}`}
+                    transitionTypes={["nav-forward"]}
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-brinell-yellow"
+                  >
+                    Ver este servicio
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                )}
 
                 <div className="flex gap-1.5">
                   {services.map((s, index) => (

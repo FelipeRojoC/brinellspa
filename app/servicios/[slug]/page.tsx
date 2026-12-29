@@ -52,9 +52,12 @@ export default async function ServicioPage(
      no hay fotos, se queda con la plancha estriada. */
   const portada = coverOf(data.service.number);
 
-  const index = servicePages.findIndex((p) => p.slug === data.slug);
-  const prev = servicePages[index - 1];
-  const next = servicePages[index + 1];
+  /* El anterior/siguiente salta los servicios en proceso: si no se pueden
+     seleccionar en el menú, tampoco se llega a ellos por aquí. */
+  const navegables = servicePages.filter((p) => !p.estado);
+  const index = navegables.findIndex((p) => p.slug === data.slug);
+  const prev = index >= 0 ? navegables[index - 1] : undefined;
+  const next = index >= 0 ? navegables[index + 1] : undefined;
 
   const label = (n?: string) =>
     company.services.find((s) => s.number === n)?.short ?? "";

@@ -296,3 +296,17 @@ export function fullH1(page: Pick<ServicePage, "h1" | "h1Accent">) {
 export function slugOf(number: string) {
   return servicePages.find((p) => p.number === number)?.slug ?? "";
 }
+
+/**
+ * El estado de un servicio que todavía no se presta, o `undefined` si ya
+ * está operativo.
+ *
+ * Un servicio con estado no se enlaza desde ninguna parte: el cliente pidió
+ * el 29-12-2026 que balanceo dinámico "no se pueda seleccionar" y que diga
+ * "en proceso". La página sigue existiendo y respondiendo por su dirección,
+ * así que lo que ya indexó Google no se rompe; lo que se quita es la
+ * invitación a entrar.
+ */
+export function estadoOf(number: string) {
+  return servicePages.find((p) => p.number === number)?.estado;
+}

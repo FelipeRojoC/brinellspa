@@ -36,16 +36,26 @@ export default function ServicesGrid({
         dark ? "bg-white/[0.07]" : "bg-[#dfe3e9]"
       }`}
     >
-      {items.map(({ page, service }) => (
+      {items.map(({ page, service }) => {
+        /* Un servicio en proceso se muestra, pero no lleva a ninguna parte. */
+        const Card = page.estado ? "div" : Link;
+        const cardProps = page.estado
+          ? {}
+          : { href: `/servicios/${page.slug}`, transitionTypes: ["nav-forward"] };
+
+        return (
         <RevealItem
           key={page.slug}
           className={`group ${dark ? "bg-[#0b1019]" : "bg-[#f5f6f8]"}`}
         >
-          <Link
-            href={`/servicios/${page.slug}`}
-            transitionTypes={["nav-forward"]}
+          <Card
+            {...(cardProps as { href: string; transitionTypes: string[] })}
             className={`relative flex h-full flex-col justify-between gap-8 p-7 transition-colors duration-500 sm:p-8 ${
-              dark ? "hover:bg-[#111826]" : "hover:bg-white"
+              page.estado
+                ? "cursor-default"
+                : dark
+                  ? "hover:bg-[#111826]"
+                  : "hover:bg-white"
             }`}
           >
             {/* Plano técnico tenue de fondo, sólo decorativo */}
@@ -80,21 +90,35 @@ export default function ServicesGrid({
               </p>
             </div>
 
-            <span
-              className={`relative flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-                dark ? "text-white/80" : "text-[#151a24]"
-              }`}
-            >
-              Ver el servicio
-              <ArrowUpRight
-                size={14}
-                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-              <span className="absolute -bottom-2 left-0 h-[2px] w-10 bg-brinell-yellow transition-all duration-500 group-hover:w-24" />
-            </span>
-          </Link>
+            {page.estado ? (
+              <span
+                className={`relative inline-flex w-fit items-center gap-2 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                  dark
+                    ? "border-brinell-yellow/35 text-brinell-yellow"
+                    : "border-[#c9a227]/40 text-[#8a6d0b]"
+                }`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-brinell-yellow" />
+                En proceso
+              </span>
+            ) : (
+              <span
+                className={`relative flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                  dark ? "text-white/80" : "text-[#151a24]"
+                }`}
+              >
+                Ver el servicio
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+                <span className="absolute -bottom-2 left-0 h-[2px] w-10 bg-brinell-yellow transition-all duration-500 group-hover:w-24" />
+              </span>
+            )}
+          </Card>
         </RevealItem>
-      ))}
+        );
+      })}
     </Reveal>
   );
 }

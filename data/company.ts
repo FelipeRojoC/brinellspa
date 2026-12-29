@@ -119,8 +119,9 @@ export const company = {
 
   mission:
     "Ser para nuestros clientes un verdadero aliado estratégico, dando la confianza necesaria y el respaldo adecuado en cada proyecto realizado.",
+  /* "Referentes", no "más competentes": lo corrigió el cliente el 29-12-2026. */
   vision:
-    "Posicionarnos como una de las maestranzas metalmecánicas más competentes de la Segunda Región, creciendo en capital humano y nuevas tecnologías.",
+    "Posicionarnos como una de las maestranzas metalmecánicas referentes de la Segunda Región, creciendo en capital humano y nuevas tecnologías.",
 
   /**
    * `scale` compensa la proporción de cada logotipo: los apilados necesitan

@@ -12,6 +12,12 @@ export type Route = {
   label: string;
   /** Prioridad en el sitemap: 1 es la portada. */
   priority: number;
+  /**
+   * Servicio que todavía no se presta. Con estado, el menú y el pie lo
+   * muestran sin enlace: el cliente pidió el 29-12-2026 que balanceo
+   * dinámico "no se pueda seleccionar" y diga "en proceso".
+   */
+  estado?: string;
 };
 
 /**
@@ -33,6 +39,7 @@ export const serviceRoutes: Route[] = servicePages.map((page) => ({
   label:
     company.services.find((s) => s.number === page.number)?.short ?? page.h1,
   priority: 0.8,
+  estado: page.estado,
 }));
 
 /** Todas las URL indexables, para el sitemap. */

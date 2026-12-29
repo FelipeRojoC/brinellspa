@@ -130,24 +130,39 @@ export default function Navbar() {
                     }`}
                   >
                     <div className="border border-white/10 bg-[#0d1220] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-                      {serviceRoutes.map((s, i) => (
-                        <Link
-                          key={s.href}
-                          href={s.href}
-                          transitionTypes={["nav-forward"]}
-                          onClick={closeAll}
-                          className="group flex items-center gap-3 px-3 py-2.5 text-[13px] text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white"
-                        >
-                          <span className="font-mono text-[11px] text-brinell-yellow/70">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span className="flex-1">{s.label}</span>
-                          <ArrowUpRight
-                            size={13}
-                            className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
-                          />
-                        </Link>
-                      ))}
+                      {serviceRoutes.map((s, i) =>
+                        s.estado ? (
+                          <div
+                            key={s.href}
+                            className="flex cursor-default items-center gap-3 px-3 py-2.5 text-[13px] text-white/35"
+                          >
+                            <span className="font-mono text-[11px] text-brinell-yellow/40">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="flex-1">{s.label}</span>
+                            <span className="border border-brinell-yellow/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-brinell-yellow/70">
+                              En proceso
+                            </span>
+                          </div>
+                        ) : (
+                          <Link
+                            key={s.href}
+                            href={s.href}
+                            transitionTypes={["nav-forward"]}
+                            onClick={closeAll}
+                            className="group flex items-center gap-3 px-3 py-2.5 text-[13px] text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white"
+                          >
+                            <span className="font-mono text-[11px] text-brinell-yellow/70">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="flex-1">{s.label}</span>
+                            <ArrowUpRight
+                              size={13}
+                              className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+                            />
+                          </Link>
+                        ),
+                      )}
                     </div>
                   </div>
                 </div>
@@ -244,20 +259,35 @@ export default function Navbar() {
                     servicesOpen ? "max-h-[420px] pb-3" : "max-h-0"
                   }`}
                 >
-                  {serviceRoutes.map((s, i) => (
-                    <Link
-                      key={s.href}
-                      href={s.href}
-                      transitionTypes={["nav-forward"]}
-                      onClick={closeAll}
-                      className="flex items-center gap-3 border-l border-white/10 py-2.5 pl-4 text-[14px] text-white/60 transition-colors hover:text-white"
-                    >
-                      <span className="font-mono text-[11px] text-brinell-yellow/70">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {s.label}
-                    </Link>
-                  ))}
+                  {serviceRoutes.map((s, i) =>
+                    s.estado ? (
+                      <div
+                        key={s.href}
+                        className="flex items-center gap-3 border-l border-white/10 py-2.5 pl-4 text-[14px] text-white/35"
+                      >
+                        <span className="font-mono text-[11px] text-brinell-yellow/40">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {s.label}
+                        <span className="border border-brinell-yellow/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-brinell-yellow/70">
+                          En proceso
+                        </span>
+                      </div>
+                    ) : (
+                      <Link
+                        key={s.href}
+                        href={s.href}
+                        transitionTypes={["nav-forward"]}
+                        onClick={closeAll}
+                        className="flex items-center gap-3 border-l border-white/10 py-2.5 pl-4 text-[14px] text-white/60 transition-colors hover:text-white"
+                      >
+                        <span className="font-mono text-[11px] text-brinell-yellow/70">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {s.label}
+                      </Link>
+                    ),
+                  )}
                 </div>
               )}
             </div>
